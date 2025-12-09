@@ -1,0 +1,60 @@
+<div class="container">
+  <h1>Ajouter une Assurance</h1>
+
+  <!-- Formulaire d'ajout -->
+  <form (ngSubmit)="onSubmit()" #assuranceForm="ngForm">
+    <div class="mb-3">
+      <label for="type" class="form-label">Type d'Assurance</label>
+      <input
+        type="text"
+        id="type"
+        class="form-control"
+        [(ngModel)]="assurance.type"
+        name="type"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="details" class="form-label">Détails</label>
+      <textarea
+        id="details"
+        class="form-control"
+        [(ngModel)]="assurance.details"
+        name="details"
+        rows="3"
+        required
+      ></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="cout" class="form-label">Coût</label>
+      <input
+        type="number"
+        id="cout"
+        class="form-control"
+        [(ngModel)]="assurance.cout"
+        name="cout"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="vehiculeId" class="form-label">Véhicule</label>
+      <select
+        id="vehiculeId"
+        class="form-control"
+        [(ngModel)]="assurance.vehiculeId"
+        name="vehiculeId"
+        required
+      >
+        <option value="" disabled selected>Sélectionnez un véhicule</option>
+        <option *ngFor="let v of vehicule" [value]="v.id">{{ v.marque }}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <button type="submit"  [disabled]="!assuranceForm.form.valid">Ajouter Assurance</button>
+    </div>
+  </form>
+</div>

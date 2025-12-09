@@ -1,0 +1,48 @@
+<div class="container">
+  <h1>Mettre à jour une Location</h1>
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="dateLoc" class="form-label">Date de Location</label>
+      <input type="date" class="form-control" id="dateLoc" [(ngModel)]="location.dateLoc" name="dateLoc" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="dateRetour" class="form-label">Date de Retour</label>
+      <input type="date" class="form-control" id="dateRetour" [(ngModel)]="location.dateRetour" name="dateRetour" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="prix" class="form-label">Prix</label>
+      <input type="number" class="form-control" id="prix" [(ngModel)]="location.prix" name="prix" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="client" class="form-label">Client</label>
+      <select class="form-control" id="client" [(ngModel)]="location.client.id" name="client" required>
+        <option *ngFor="let client of clients" [value]="client.id">
+          {{ client.nom }} {{ client.prenom }}
+        </option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="vehicule" class="form-label">Véhicule</label>
+      <select class="form-control" id="vehicule" [(ngModel)]="location.vehicule.id" name="vehicule" required>
+        <option *ngFor="let vehicule of vehicules" [value]="vehicule.id">
+          {{ vehicule.matricule }} - {{ vehicule.marque }}
+        </option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="gestionnaire" class="form-label">Gestionnaire</label>
+      <select class="form-control" id="gestionnaire" [(ngModel)]="location.gestionnaire.id" name="gestionnaire" required>
+        <option *ngFor="let gestionnaire of gestionnaires" [value]="gestionnaire.id">
+          {{ gestionnaire.nom }} {{ gestionnaire.prenom }}
+        </option>
+      </select>
+    </div>
+
+    <button type="submit" >Mettre à jour</button>
+  </form>
+</div>

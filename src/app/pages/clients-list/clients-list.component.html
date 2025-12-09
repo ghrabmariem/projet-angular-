@@ -1,0 +1,53 @@
+<div class="container">
+  <h1>Liste des Clients</h1>
+
+  <!-- Barre de recherche -->
+  <div class="mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Rechercher un Client par nom"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
+  </div>
+
+  <!-- Boutons -->
+  <div class="mb-3">
+    <button class="btn btn-primary" (click)="onAddClient()">Ajouter un client</button>
+    <button class="btn btn-secondary" (click)="exportClients()">Exporter CSV</button>
+  </div>
+
+  <!-- Tableau des clients -->
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let client of filteredClients">
+          <td>{{ client.id }}</td>
+          <td>{{ client.nom }}</td>
+          <td>{{ client.prenom }}</td>
+          <td>{{ client.email }}</td>
+          <td>{{ client.phone }}</td>
+          <td>
+            <button class="btn btn-warning btn-sm" (click)="onEditClient(client.id)">
+              Modifier
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="deleteClient(client.id)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

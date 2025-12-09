@@ -1,0 +1,47 @@
+<div class="container">
+  <h1>Modifier une Facture</h1>
+
+  <form (ngSubmit)="onSubmit()" #factureForm="ngForm">
+    <div class="mb-3">
+      <label for="dateFact" class="form-label">Date de la facture</label>
+      <input
+        type="datetime-local"
+        id="dateFact"
+        class="form-control"
+        [(ngModel)]="facture.dateFact"
+        name="dateFact"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="montantTot" class="form-label">Montant total</label>
+      <input
+        type="number"
+        id="montantTot"
+        class="form-control"
+        [(ngModel)]="facture.montantTot"
+        name="montantTot"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="locationId" class="form-label">Location</label>
+      <select
+        id="locationId"
+        class="form-control"
+        [(ngModel)]="facture.locationId"
+        name="locationId"
+        required
+      >
+        <option value="" disabled selected>Sélectionnez une location</option>
+        <option *ngFor="let loc of locations" [value]="loc.id">{{ loc.id }}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <button type="submit" [disabled]="!factureForm.form.valid">Modifier Facture</button>
+    </div>
+  </form>
+</div>

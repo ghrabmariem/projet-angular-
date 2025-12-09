@@ -1,0 +1,42 @@
+<div class="container">
+  <h1>Modifier un Gestionnaire</h1>
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom</label>
+      <input
+        type="text"
+        class="form-control"
+        id="nom"
+        [(ngModel)]="gestionnaire.nom"
+        name="nom"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="prenom" class="form-label">Prénom</label>
+      <input
+        type="text"
+        class="form-control"
+        id="prenom"
+        [(ngModel)]="gestionnaire.prenom"
+        name="prenom"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="contact" class="form-label">Contact</label>
+      <input
+        type="text"
+        class="form-control"
+        id="contact"
+        [(ngModel)]="gestionnaire.contact"
+        name="contact"
+        required
+      />
+    </div>
+
+    <button type="submit" >Mettre à jour</button>
+  </form>
+</div>

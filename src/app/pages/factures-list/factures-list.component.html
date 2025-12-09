@@ -1,0 +1,53 @@
+<div class="container">
+  <h1>Liste des Factures</h1>
+
+  <!-- Barre de recherche -->
+  <div class="mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Rechercher une facture par ID ou ID Location"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
+  </div>
+
+  <!-- Bouton Ajouter une facture -->
+  <div class="mb-3">
+    <button class="btn btn-primary" (click)="onAddFacture()">Ajouter une facture</button>
+    <!--<button class="btn btn-secondary" (click)="exportFactures()">Exporter CSV</button>-->
+  </div>
+
+  <!-- Tableau des factures -->
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Montant Total</th>
+          <th>Location ID</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let facture of filteredFactures">
+          <td>{{ facture.idFact }}</td>
+          <td>{{ facture.dateFact | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ facture.montantTot }}</td>
+          <td>{{ facture.location.id }}</td>
+          <td>
+            <!-- Bouton Modifier -->
+            <button class="btn btn-warning btn-sm" (click)="onEditFacture(facture.idFact)">
+              Modifier
+            </button>
+            <!-- Bouton Supprimer -->
+            <button class="btn btn-danger btn-sm" (click)="deleteFacture(facture.idFact)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

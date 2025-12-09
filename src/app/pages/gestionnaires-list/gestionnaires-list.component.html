@@ -1,0 +1,51 @@
+<div class="container">
+  <h1>Liste des Gestionnaires</h1>
+
+  <!-- Barre de recherche -->
+  <div class="mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Rechercher un Gestionnaire par nom"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
+  </div>
+
+  <!-- Boutons -->
+  <div class="mb-3">
+    <button class="btn btn-primary" (click)="onAddGestionnaire()">Ajouter un gestionnaire</button>
+    <button class="btn btn-secondary" (click)="exportGestionnaires()">Exporter CSV</button>
+  </div>
+
+  <!-- Tableau des gestionnaires -->
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Contact</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let gestionnaire of filteredGestionnaires">
+          <td>{{ gestionnaire.id }}</td>
+          <td>{{ gestionnaire.nom }}</td>
+          <td>{{ gestionnaire.prenom }}</td>
+          <td>{{ gestionnaire.contact }}</td>
+          <td>
+            <button class="btn btn-warning btn-sm" (click)="onEditGestionnaire(gestionnaire.id)">
+              Modifier
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="deleteGestionnaire(gestionnaire.id)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

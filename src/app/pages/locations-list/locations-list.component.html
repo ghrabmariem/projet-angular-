@@ -1,0 +1,55 @@
+<div class="container">
+  <h1>Liste des Locations</h1>
+
+  <!-- Barre de recherche -->
+  <div class="mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Rechercher une location par date de location"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
+  </div>
+
+  <!-- Boutons -->
+  <div class="mb-3">
+    <button class="btn btn-primary" (click)="onAddLocation()">Ajouter une location</button>
+    <button class="btn btn-secondary" (click)="exportLocations()">Exporter CSV</button>
+  </div>
+
+  <!-- Tableau des véhicules -->
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date de Location</th>
+          <th>Date de Retour</th>
+          <th>Prix</th>
+          <th>Vehicule</th>
+          <th>Client</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let location of filteredLocations">
+          <td>{{ location.id }}</td>
+          <td>{{ location.dateLoc }}</td>
+          <td>{{ location.dateRetour }}</td>
+          <td>{{ location.prix }}</td>
+          <td>{{ location.vehicule.immat }}</td>
+          <td>{{ location.client.email }}</td>
+          <td>
+            <button class="btn btn-warning btn-sm" (click)="onEditLocation(location.id)">
+              Modifier
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="deleteLocation(location.id)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

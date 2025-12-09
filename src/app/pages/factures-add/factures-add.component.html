@@ -1,0 +1,43 @@
+<div class="container">
+  <h1>Ajouter une Facture</h1>
+
+  <!-- Formulaire d'ajout -->
+  <form (ngSubmit)="onSubmit()" #factureForm="ngForm">
+    <div class="mb-3">
+      <label for="dateFact" class="form-label">Date de la facture</label>
+      <input type="datetime-local" id="dateFact" class="form-control" [(ngModel)]="facture.dateFact"name="dateFact"required/>
+    </div>
+
+    <div class="mb-3">
+      <label for="montantTot" class="form-label">Montant total</label>
+      <input
+        type="number"
+        id="montantTot"
+        class="form-control"
+        [(ngModel)]="facture.montantTot"
+        name="montantTot"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="locationId" class="form-label">Location ID</label>
+      <select
+        id="locationId"
+        class="form-control"
+        [(ngModel)]="facture.locationId"
+        name="locationId"
+        required
+      >
+        <option [ngValue]="null" disabled selected>Sélectionnez une location</option>
+        <option *ngIf="locations.length === 0" disabled>Aucune location disponible...</option>
+        <option *ngFor="let loc of locations" [ngValue]="loc.id">ID: {{ loc.id }} - {{ loc.dateLoc }}</option>
+      </select>
+      <small *ngIf="locations.length > 0" class="text-muted">{{ locations.length }} location(s) trouvée(s)</small>
+    </div>
+
+    <div class="mb-3">
+      <button type="submit"  [disabled]="!factureForm.form.valid">Ajouter Facture</button>
+    </div>
+  </form>
+</div>

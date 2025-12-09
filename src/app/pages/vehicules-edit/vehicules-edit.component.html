@@ -1,0 +1,57 @@
+<div class="container">
+  <h1>Modifier un véhicule</h1>
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="marque" class="form-label">Marque</label>
+      <input
+        type="text"
+        class="form-control"
+        id="marque"
+        [(ngModel)]="vehicule.marque"
+        name="marque"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="model" class="form-label">Modèle</label>
+      <input
+        type="text"
+        class="form-control"
+        id="model"
+        [(ngModel)]="vehicule.model"
+        name="model"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="immat" class="form-label">Immatriculation</label>
+      <input
+        type="text"
+        class="form-control"
+        id="immat"
+        [(ngModel)]="vehicule.immat"
+        name="immat"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="gestionnaire" class="form-label">Gestionnaire</label>
+      <select
+        class="form-control"
+        id="gestionnaire"
+        [(ngModel)]="vehicule.gestionnaire.id"
+        name="gestionnaireId"
+        required
+      >
+        <option *ngFor="let gestionnaire of gestionnaires" [value]="gestionnaire.id">
+          {{ gestionnaire.nom }}
+        </option>
+      </select>
+    </div>
+
+    <button type="submit" >Mettre à jour</button>
+  </form>
+</div>

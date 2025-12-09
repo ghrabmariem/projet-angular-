@@ -1,0 +1,48 @@
+<!-- src/app/components/assurance-list/assurance-list.component.html -->
+<div class="container">
+  <h1>Assurance List</h1>
+
+  <div class="mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Rechercher une assurance par type "
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
+  </div>
+
+  <button (click)="onAddAssurance()" class="btn btn-primary">Add Assurance</button>
+
+  <div *ngIf="!filteredAssurances.length" class="no-data">
+    No assurances found.
+  </div>
+
+  <table *ngIf="filteredAssurances.length > 0" class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>details</th>
+        <th>type</th>
+        <th>cout</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let assurance of filteredAssurances">
+        <td>{{ assurance.id }}</td>
+        <td>{{ assurance.details }}</td>
+        <td>{{ assurance.type }}</td>
+        <td>{{ assurance.cout }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" (click)="onEditAssurance(assurance.id)">
+            Edit
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="deleteAssurance(assurance.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

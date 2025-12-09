@@ -1,0 +1,45 @@
+<!-- location-add.component.html -->
+
+<div class="container">
+  <h1>Add Location</h1>
+  <form (ngSubmit)="onSubmit()" #locationForm="ngForm">
+
+    <div class="mb-3">
+      <label for="dateLoc" class="form-label">Date Location</label>
+      <input type="date" class="form-control" id="dateLoc" [(ngModel)]="location.dateLoc" name="dateLoc" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="dateRetour" class="form-label">Date Retour</label>
+      <input type="date" class="form-control" id="dateRetour" [(ngModel)]="location.dateRetour" name="dateRetour" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="prix" class="form-label">Prix</label>
+      <input type="number" class="form-control" id="prix" [(ngModel)]="location.prix" name="prix" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="vehiculeId" class="form-label">Vehicule</label>
+      <select class="form-control" [(ngModel)]="location.vehiculeId" name="vehiculeId" required>
+        <option *ngFor="let vehicule of vehicule" [value]="vehicule.id">{{ vehicule.marque }}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="clientId" class="form-label">Client</label>
+      <select class="form-control" [(ngModel)]="location.clientId" name="clientId" required>
+        <option *ngFor="let client of client" [value]="client.id">{{ client.nom }}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="gestionnaireId" class="form-label">Gestionnaire</label>
+      <select class="form-control" [(ngModel)]="location.gestionnaireId" name="gestionnaireId" required>
+        <option *ngFor="let gestionnaire of gestionnaire" [value]="gestionnaire.id">{{ gestionnaire.nom }}</option>
+      </select>
+    </div>
+
+    <button type="submit" >Add Location</button>
+  </form>
+</div>

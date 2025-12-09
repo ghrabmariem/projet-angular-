@@ -1,0 +1,59 @@
+<div class="container">
+  <h1>Modifier une Assurance</h1>
+
+  <form (ngSubmit)="onSubmit()" #assuranceForm="ngForm">
+    <div class="mb-3">
+      <label for="type" class="form-label">Type d'Assurance</label>
+      <input
+        type="text"
+        id="type"
+        class="form-control"
+        [(ngModel)]="assurance.type"
+        name="type"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="details" class="form-label">Détails de l'Assurance</label>
+      <textarea
+        id="details"
+        class="form-control"
+        [(ngModel)]="assurance.details"
+        name="details"
+        rows="3"
+        required
+      ></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="cout" class="form-label">Coût de l'Assurance (en TND)</label>
+      <input
+        type="number"
+        id="cout"
+        class="form-control"
+        [(ngModel)]="assurance.cout"
+        name="cout"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label for="vehiculeId" class="form-label">Vehicule</label>
+      <select
+        id="vehiculeId"
+        class="form-control"
+        [(ngModel)]="assurance.vehiculeId"
+        name="vehiculeId"
+        required
+      >
+        <option value="" disabled>Sélectionnez un rendez-vous</option>
+        <option *ngFor="let r of vehicule" [value]="r.id">{{ r.id }}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <button type="submit" [disabled]="!assuranceForm.form.valid">Modifier Assurance</button>
+    </div>
+  </form>
+</div>

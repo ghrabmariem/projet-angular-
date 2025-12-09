@@ -1,0 +1,53 @@
+<div class="container">
+  <h1>Liste des Véhicules</h1>
+
+  <!-- Barre de recherche -->
+  <div class="mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Rechercher un Véhicule par marque"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
+  </div>
+
+  <!-- Boutons -->
+  <div class="mb-3">
+    <button class="btn btn-primary" (click)="onAddVehicule()">Ajouter un véhicule</button>
+    <button class="btn btn-secondary" (click)="exportVehicules()">Exporter CSV</button>
+  </div>
+
+  <!-- Tableau des véhicules -->
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Marque</th>
+          <th>Modèle</th>
+          <th>Immatriculation</th>
+          <th>Gestionnaire</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let vehicule of filteredVehicules">
+          <td>{{ vehicule.id }}</td>
+          <td>{{ vehicule.marque }}</td>
+          <td>{{ vehicule.model }}</td>
+          <td>{{ vehicule.immat }}</td>
+          <td>{{ vehicule.gestionnaire.nom }}</td>
+          <td>
+            <button class="btn btn-warning btn-sm" (click)="onEditVehicule(vehicule.id)">
+              Modifier
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="deleteVehicule(vehicule.id)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

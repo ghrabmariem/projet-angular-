@@ -1,0 +1,67 @@
+.topbar {
+  width: 100%;
+  height: 60px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: linear-gradient(90deg, #2c3e50, #4b79a1); /* Metallic gradient */
+  color: #ffffff; /* White text for contrast */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+  z-index: 1000;
+}
+
+.topbar .logo {
+  font-size: 28px;
+  font-weight: 700; /* Strong bold font */
+  color: #e3b04b; /* Metallic gold for a premium feel */
+  text-transform: uppercase; /* Bold brand presence */
+  font-family: 'Futura', sans-serif; /* Sleek, modern font */
+}
+
+.nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin: 0 20px; /* Increased spacing for a spacious layout */
+}
+
+.nav-link {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  border-radius: 8px; /* Slightly rounded corners */
+  background-color: transparent; /* Transparent for default state */
+  transition: all 0.4s ease; /* Smooth and elegant transition */
+}
+
+.nav-link i {
+  font-size: 22px; /* Larger icons for clarity */
+  margin-right: 10px;
+}
+
+.nav-link:hover {
+  background: linear-gradient(90deg, #f4d03f, #e67e22); /* Gold to bronze gradient */
+  color: #2c3e50; /* Contrast text color */
+  transform: translateY(-3px); /* Hover lift effect */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Soft shadow on hover */
+}
+
+.nav-link.active {
+  background-color: #e3b04b; /* Metallic gold for active state */
+  color: #2c3e50; /* Text color for contrast */
+  font-weight: 700;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5); /* Inner shadow for depth */
+  border: 1px solid #f4d03f; /* Fine border for luxury effect */
+}

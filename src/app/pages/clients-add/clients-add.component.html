@@ -1,0 +1,26 @@
+<div class="container">
+  <h1>Ajouter un nouveau client</h1>
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom</label>
+      <input type="text" class="form-control" id="nom" [(ngModel)]="client.nom" name="nom" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="prenom" class="form-label">Prénom</label>
+      <input type="text" class="form-control" id="prenom" [(ngModel)]="client.prenom" name="prenom" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" [(ngModel)]="client.email" name="email" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="phone" class="form-label">Phone</label>
+      <input type="text" class="form-control" id="phone" [(ngModel)]="client.phone" name="phone" required />
+    </div>
+
+    <button type="submit" >Ajouter</button>
+  </form>
+</div>
