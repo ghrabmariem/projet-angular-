@@ -56,4 +56,8 @@ export class AssurancesAddComponent implements OnInit {
       });
     });
   }
+
+  goBack() {
+    this.router.navigate(['/assurances']);
+  }
 }

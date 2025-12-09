@@ -1,43 +1,44 @@
-<div class="container">
-  <h1>Ajouter une Facture</h1>
+<div class="space-y-6">
+  <!-- Page Header -->
+  <div class="bg-white rounded-xl shadow-md p-8 border-l-4 border-blue-500">
+    <h1 class="text-4xl font-bold text-slate-900">Ajouter une Facture</h1>
+  </div>
 
-  <!-- Formulaire d'ajout -->
-  <form (ngSubmit)="onSubmit()" #factureForm="ngForm">
-    <div class="mb-3">
-      <label for="dateFact" class="form-label">Date de la facture</label>
-      <input type="datetime-local" id="dateFact" class="form-control" [(ngModel)]="facture.dateFact"name="dateFact"required/>
-    </div>
+  <!-- Form -->
+  <div class="bg-white rounded-lg shadow-md p-8 border border-slate-200">
+    <form (ngSubmit)="onSubmit()" #factureForm="ngForm" class="space-y-6">
+      <!-- Date Facture Field -->
+      <div>
+        <label for="dateFact" class="block text-sm font-semibold text-slate-900 mb-3">Date de la facture</label>
+        <input type="datetime-local" id="dateFact" name="dateFact" [(ngModel)]="facture.dateFact" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+      </div>
 
-    <div class="mb-3">
-      <label for="montantTot" class="form-label">Montant total</label>
-      <input
-        type="number"
-        id="montantTot"
-        class="form-control"
-        [(ngModel)]="facture.montantTot"
-        name="montantTot"
-        required
-      />
-    </div>
+      <!-- Montant Total Field -->
+      <div>
+        <label for="montantTot" class="block text-sm font-semibold text-slate-900 mb-3">Montant total</label>
+        <input type="number" id="montantTot" name="montantTot" [(ngModel)]="facture.montantTot" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+      </div>
 
-    <div class="mb-3">
-      <label for="locationId" class="form-label">Location ID</label>
-      <select
-        id="locationId"
-        class="form-control"
-        [(ngModel)]="facture.locationId"
-        name="locationId"
-        required
-      >
-        <option [ngValue]="null" disabled selected>Sélectionnez une location</option>
-        <option *ngIf="locations.length === 0" disabled>Aucune location disponible...</option>
-        <option *ngFor="let loc of locations" [ngValue]="loc.id">ID: {{ loc.id }} - {{ loc.dateLoc }}</option>
-      </select>
-      <small *ngIf="locations.length > 0" class="text-muted">{{ locations.length }} location(s) trouvée(s)</small>
-    </div>
+      <!-- Location Select -->
+      <div>
+        <label for="locationId" class="block text-sm font-semibold text-slate-900 mb-3">Location ID</label>
+        <select id="locationId" name="locationId" [(ngModel)]="facture.locationId" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+          <option [ngValue]="null" disabled>Sélectionnez une location</option>
+          <option *ngIf="locations.length === 0" disabled>Aucune location disponible...</option>
+          <option *ngFor="let loc of locations" [ngValue]="loc.id">ID: {{ loc.id }} - {{ loc.dateLoc }}</option>
+        </select>
+        <small *ngIf="locations.length > 0" class="text-slate-600 text-xs mt-1 block">{{ locations.length }} location(s) trouvée(s)</small>
+      </div>
 
-    <div class="mb-3">
-      <button type="submit"  [disabled]="!factureForm.form.valid">Ajouter Facture</button>
-    </div>
-  </form>
+      <!-- Buttons -->
+      <div class="flex gap-4 pt-6 border-t border-slate-200">
+        <button type="submit" [disabled]="!factureForm.form.valid" class="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+          Soumettre
+        </button>
+        <button type="button" (click)="goBack()" class="flex-1 bg-slate-500 hover:bg-slate-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

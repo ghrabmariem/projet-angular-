@@ -79,4 +79,8 @@ export class LocationsAddComponent implements OnInit {
       }
     });
   }
+
+  goBack() {
+    this.router.navigate(['/locations']);
+  }
 }

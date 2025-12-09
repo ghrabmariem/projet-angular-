@@ -31,4 +31,8 @@ export class ClientsAddComponent implements OnInit {
       }
     });
   }
+
+  goBack() {
+    this.router.navigate(['/clients']);
+  }
 }

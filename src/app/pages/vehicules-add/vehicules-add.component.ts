@@ -39,6 +39,10 @@ export class VehiculesAddComponent implements OnInit {
 
     this.vehiculeService.addVehicule(newVehicule).subscribe(() => {
       this.router.navigate(['/vehicules']); // Redirection après succès
-    });
-  }
+    });
+  }
+
+  goBack() {
+    this.router.navigate(['/vehicules']);
+  }
 }

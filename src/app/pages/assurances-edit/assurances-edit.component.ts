@@ -50,4 +50,8 @@ export class AssurancesEditComponent {
     });
   }
 
+  goBack() {
+    this.router.navigate(['/assurances']);
+  }
+
 }

@@ -48,4 +48,8 @@ export class FacturesEditComponent implements OnInit {
       this.router.navigate(['/factures']); // Redirection après succès
     });
   }
+
+  goBack() {
+    this.router.navigate(['/factures']);
+  }
 }

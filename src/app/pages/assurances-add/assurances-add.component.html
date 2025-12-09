@@ -1,60 +1,48 @@
-<div class="container">
-  <h1>Ajouter une Assurance</h1>
+<div class="space-y-6">
+  <!-- Page Header -->
+  <div class="bg-white rounded-xl shadow-md p-8 border-l-4 border-blue-500">
+    <h1 class="text-4xl font-bold text-slate-900">Ajouter une Assurance</h1>
+  </div>
 
-  <!-- Formulaire d'ajout -->
-  <form (ngSubmit)="onSubmit()" #assuranceForm="ngForm">
-    <div class="mb-3">
-      <label for="type" class="form-label">Type d'Assurance</label>
-      <input
-        type="text"
-        id="type"
-        class="form-control"
-        [(ngModel)]="assurance.type"
-        name="type"
-        required
-      />
-    </div>
+  <!-- Form -->
+  <div class="bg-white rounded-lg shadow-md p-8 border border-slate-200">
+    <form (ngSubmit)="onSubmit()" #assuranceForm="ngForm" class="space-y-6">
+      <!-- Type Field -->
+      <div>
+        <label for="type" class="block text-sm font-semibold text-slate-900 mb-3">Type d'Assurance</label>
+        <input type="text" id="type" name="type" [(ngModel)]="assurance.type" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+      </div>
 
-    <div class="mb-3">
-      <label for="details" class="form-label">Détails</label>
-      <textarea
-        id="details"
-        class="form-control"
-        [(ngModel)]="assurance.details"
-        name="details"
-        rows="3"
-        required
-      ></textarea>
-    </div>
+      <!-- Détails Field -->
+      <div>
+        <label for="details" class="block text-sm font-semibold text-slate-900 mb-3">Détails</label>
+        <textarea id="details" name="details" [(ngModel)]="assurance.details" rows="3" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"></textarea>
+      </div>
 
-    <div class="mb-3">
-      <label for="cout" class="form-label">Coût</label>
-      <input
-        type="number"
-        id="cout"
-        class="form-control"
-        [(ngModel)]="assurance.cout"
-        name="cout"
-        required
-      />
-    </div>
+      <!-- Coût Field -->
+      <div>
+        <label for="cout" class="block text-sm font-semibold text-slate-900 mb-3">Coût</label>
+        <input type="number" id="cout" name="cout" [(ngModel)]="assurance.cout" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+      </div>
 
-    <div class="mb-3">
-      <label for="vehiculeId" class="form-label">Véhicule</label>
-      <select
-        id="vehiculeId"
-        class="form-control"
-        [(ngModel)]="assurance.vehiculeId"
-        name="vehiculeId"
-        required
-      >
-        <option value="" disabled selected>Sélectionnez un véhicule</option>
-        <option *ngFor="let v of vehicule" [value]="v.id">{{ v.marque }}</option>
-      </select>
-    </div>
+      <!-- Véhicule Select -->
+      <div>
+        <label for="vehiculeId" class="block text-sm font-semibold text-slate-900 mb-3">Véhicule</label>
+        <select id="vehiculeId" name="vehiculeId" [(ngModel)]="assurance.vehiculeId" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+          <option value="" disabled>Sélectionnez un véhicule</option>
+          <option *ngFor="let v of vehicule" [value]="v.id">{{ v.marque }}</option>
+        </select>
+      </div>
 
-    <div class="mb-3">
-      <button type="submit"  [disabled]="!assuranceForm.form.valid">Ajouter Assurance</button>
-    </div>
-  </form>
+      <!-- Buttons -->
+      <div class="flex gap-4 pt-6 border-t border-slate-200">
+        <button type="submit" [disabled]="!assuranceForm.form.valid" class="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+          Soumettre
+        </button>
+        <button type="button" (click)="goBack()" class="flex-1 bg-slate-500 hover:bg-slate-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

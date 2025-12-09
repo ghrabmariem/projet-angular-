@@ -30,7 +30,11 @@ export class GestionnairesAddComponent implements OnInit {
       },
       error: (err) => {
         console.error('Erreur lors de l\'ajout du gestionnaire : ', err);
-      }
-    });
-  }
+      }
+    });
+  }
+
+  goBack() {
+    this.router.navigate(['/gestionnaires']);
+  }
 }

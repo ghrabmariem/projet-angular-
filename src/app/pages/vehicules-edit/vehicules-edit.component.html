@@ -1,57 +1,47 @@
-<div class="container">
-  <h1>Modifier un véhicule</h1>
-  <form (ngSubmit)="onSubmit()">
-    <div class="mb-3">
-      <label for="marque" class="form-label">Marque</label>
-      <input
-        type="text"
-        class="form-control"
-        id="marque"
-        [(ngModel)]="vehicule.marque"
-        name="marque"
-        required
-      />
-    </div>
+<div class="space-y-6">
+  <!-- Page Header -->
+  <div class="bg-white rounded-xl shadow-md p-8 border-l-4 border-blue-500">
+    <h1 class="text-4xl font-bold text-slate-900">Modifier un Véhicule</h1>
+  </div>
 
-    <div class="mb-3">
-      <label for="model" class="form-label">Modèle</label>
-      <input
-        type="text"
-        class="form-control"
-        id="model"
-        [(ngModel)]="vehicule.model"
-        name="model"
-        required
-      />
-    </div>
+  <!-- Form -->
+  <div class="bg-white rounded-lg shadow-md p-8 border border-slate-200">
+    <form (ngSubmit)="onSubmit()" class="space-y-6">
+      <!-- Marque Field -->
+      <div>
+        <label for="marque" class="block text-sm font-semibold text-slate-900 mb-3">Marque</label>
+        <input type="text" id="marque" name="marque" [(ngModel)]="vehicule.marque" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+      </div>
 
-    <div class="mb-3">
-      <label for="immat" class="form-label">Immatriculation</label>
-      <input
-        type="text"
-        class="form-control"
-        id="immat"
-        [(ngModel)]="vehicule.immat"
-        name="immat"
-        required
-      />
-    </div>
+      <!-- Model Field -->
+      <div>
+        <label for="model" class="block text-sm font-semibold text-slate-900 mb-3">Modèle</label>
+        <input type="text" id="model" name="model" [(ngModel)]="vehicule.model" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+      </div>
 
-    <div class="mb-3">
-      <label for="gestionnaire" class="form-label">Gestionnaire</label>
-      <select
-        class="form-control"
-        id="gestionnaire"
-        [(ngModel)]="vehicule.gestionnaire.id"
-        name="gestionnaireId"
-        required
-      >
-        <option *ngFor="let gestionnaire of gestionnaires" [value]="gestionnaire.id">
-          {{ gestionnaire.nom }}
-        </option>
-      </select>
-    </div>
+      <!-- Immatriculation Field -->
+      <div>
+        <label for="immat" class="block text-sm font-semibold text-slate-900 mb-3">Immatriculation</label>
+        <input type="text" id="immat" name="immat" [(ngModel)]="vehicule.immat" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
+      </div>
 
-    <button type="submit" >Mettre à jour</button>
-  </form>
+      <!-- Gestionnaire Select -->
+      <div>
+        <label for="gestionnaire" class="block text-sm font-semibold text-slate-900 mb-3">Gestionnaire</label>
+        <select id="gestionnaire" name="gestionnaireId" [(ngModel)]="vehicule.gestionnaire.id" required class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+          <option *ngFor="let gestionnaire of gestionnaires" [value]="gestionnaire.id">{{ gestionnaire.nom }}</option>
+        </select>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex gap-4 pt-6 border-t border-slate-200">
+        <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+          Soumettre
+        </button>
+        <button type="button" (click)="goBack()" class="flex-1 bg-slate-500 hover:bg-slate-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

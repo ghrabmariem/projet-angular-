@@ -53,4 +53,8 @@ export class GestionnairesEditComponent {
       }
     });
   }
+
+  goBack() {
+    this.router.navigate(['/gestionnaires']);
+  }
 }

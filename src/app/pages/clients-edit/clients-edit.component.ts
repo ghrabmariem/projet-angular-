@@ -52,4 +52,8 @@ export class ClientsEditComponent implements OnInit {
       }
     });
   }
+
+  goBack() {
+    this.router.navigate(['/clients']);
+  }
 }

@@ -64,4 +64,8 @@ export class FacturesAddComponent implements OnInit {
       });
     });
   }
+
+  goBack() {
+    this.router.navigate(['/factures']);
+  }
 }

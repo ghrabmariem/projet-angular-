@@ -1,18 +1,8 @@
-
-<div class="container">
-  <div class="topbar">
-    <app-navbar></app-navbar> <!-- Your navigation bar -->
-  </div>
-  <div class="content">
-    <router-outlet></router-outlet> <!-- The component content based on the route -->
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
+  <app-navbar></app-navbar>
+  <div class="pt-20 px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="max-w-7xl mx-auto">
+      <router-outlet></router-outlet>
+    </div>
   </div>
 </div>
-<style>
-.container {
-  padding-top: 60px; /* Add top padding to avoid content being hidden behind the topbar */
-}
-
-.content {
-  margin-top: 20px; /* Optional margin for content spacing */
-}
-</style>

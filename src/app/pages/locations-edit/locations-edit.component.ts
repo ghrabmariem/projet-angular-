@@ -89,4 +89,8 @@ export class LocationsEditComponent {
       }
     });
   }
+
+  goBack() {
+    this.router.navigate(['/locations']);
+  }
 }

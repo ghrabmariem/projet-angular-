@@ -1,53 +1,63 @@
-<div class="container">
-  <h1>Liste des Factures</h1>
-
-  <!-- Barre de recherche -->
-  <div class="mb-3">
-    <input
-      type="text"
-      class="form-control"
-      placeholder="Rechercher une facture par ID ou ID Location"
-      [(ngModel)]="searchTerm"
-      (input)="onSearch()"
-    />
+<div class="space-y-6">
+  <!-- Page Header -->
+  <div class="bg-white rounded-xl shadow-md p-8 border-l-4 border-blue-500">
+    <h1 class="text-4xl font-bold text-slate-900 mb-2">Liste des Factures</h1>
+    <p class="text-slate-600">Gérez toutes vos factures</p>
   </div>
 
-  <!-- Bouton Ajouter une facture -->
-  <div class="mb-3">
-    <button class="btn btn-primary" (click)="onAddFacture()">Ajouter une facture</button>
-    <!--<button class="btn btn-secondary" (click)="exportFactures()">Exporter CSV</button>-->
+  <!-- Search Bar -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <input type="text" placeholder="Rechercher une facture par ID ou ID Location" [(ngModel)]="searchTerm" (input)="onSearch()" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
   </div>
 
-  <!-- Tableau des factures -->
-  <div class="table-responsive">
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Date</th>
-          <th>Montant Total</th>
-          <th>Location ID</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let facture of filteredFactures">
-          <td>{{ facture.idFact }}</td>
-          <td>{{ facture.dateFact | date: 'dd/MM/yyyy HH:mm' }}</td>
-          <td>{{ facture.montantTot }}</td>
-          <td>{{ facture.location.id }}</td>
-          <td>
-            <!-- Bouton Modifier -->
-            <button class="btn btn-warning btn-sm" (click)="onEditFacture(facture.idFact)">
-              Modifier
-            </button>
-            <!-- Bouton Supprimer -->
-            <button class="btn btn-danger btn-sm" (click)="deleteFacture(facture.idFact)">
-              Supprimer
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+  <!-- Action Buttons -->
+  <div class="flex gap-4">
+    <button (click)="onAddFacture()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+      <i class="bi bi-plus-circle"></i>
+      Ajouter
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="bg-white rounded-lg shadow-md overflow-hidden border border-slate-200">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-gradient-to-r from-slate-100 to-slate-50 border-b border-slate-200">
+          <tr>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">#</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Date</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Montant Total</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Location ID</th>
+            <th class="px-6 py-4 text-center text-sm font-semibold text-slate-900">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr *ngFor="let facture of filteredFactures" class="hover:bg-slate-50 transition-colors duration-200">
+            <td class="px-6 py-4 text-sm text-slate-600">{{ facture.idFact }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ facture.dateFact | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ facture.montantTot }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ facture.location.id }}</td>
+            <td class="px-6 py-4 text-center">
+              <div class="flex gap-2 justify-center">
+                <button (click)="onEditFacture(facture.idFact)" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm inline-flex items-center gap-1">
+                  <i class="bi bi-pencil"></i>
+                  Modifier
+                </button>
+                <button (click)="deleteFacture(facture.idFact)" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm inline-flex items-center gap-1">
+                  <i class="bi bi-trash"></i>
+                  Supprimer
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="filteredFactures.length === 0" class="bg-slate-50 rounded-lg p-12 text-center border-2 border-dashed border-slate-300">
+    <i class="bi bi-inbox text-4xl text-slate-400 mb-4 block"></i>
+    <p class="text-slate-600 text-lg">Aucune facture trouvée</p>
   </div>
 </div>

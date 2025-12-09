@@ -24,6 +24,12 @@ import { AssurancesEditComponent } from './pages/assurances-edit/assurances-edit
 import { ClientsEditComponent } from './pages/clients-edit/clients-edit.component';
 import { GestionnairesEditComponent } from './pages/gestionnaires-edit/gestionnaires-edit.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { PhoneFormatPipe } from './pipes/phone-format.pipe';
+import { CurrencyFormatPipe } from './pipes/currency-format.pipe';
+import { TitleCasePipe } from './pipes/title-case.pipe';
+import { HighlightDirective } from './directives/highlight.directive';
+import { EmailValidatorDirective } from './directives/email-validator.directive';
+import { StatCardComponent } from './components/stat-card/stat-card.component';
 
 
 @NgModule({
@@ -48,7 +54,16 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
     AssurancesEditComponent,
     ClientsEditComponent,
     GestionnairesEditComponent,
-    DashboardComponent
+    DashboardComponent,
+    // Custom Pipes
+    PhoneFormatPipe,
+    CurrencyFormatPipe,
+    TitleCasePipe,
+    // Custom Directives
+    HighlightDirective,
+    EmailValidatorDirective,
+    // Nested Components
+    StatCardComponent
   ],
   imports: [
     BrowserModule,

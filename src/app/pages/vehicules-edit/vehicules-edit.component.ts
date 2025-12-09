@@ -79,5 +79,9 @@ export class VehiculesEditComponent {
     });
   }
 
+  goBack() {
+    this.router.navigate(['/vehicules']);
+  }
 
 }
+

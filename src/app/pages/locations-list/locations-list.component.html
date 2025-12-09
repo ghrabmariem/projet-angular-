@@ -1,55 +1,71 @@
-<div class="container">
-  <h1>Liste des Locations</h1>
-
-  <!-- Barre de recherche -->
-  <div class="mb-3">
-    <input
-      type="text"
-      class="form-control"
-      placeholder="Rechercher une location par date de location"
-      [(ngModel)]="searchTerm"
-      (input)="onSearch()"
-    />
+<div class="space-y-6">
+  <!-- Page Header -->
+  <div class="bg-white rounded-xl shadow-md p-8 border-l-4 border-blue-500">
+    <h1 class="text-4xl font-bold text-slate-900 mb-2">Liste des Locations</h1>
+    <p class="text-slate-600">Gérez toutes vos locations</p>
   </div>
 
-  <!-- Boutons -->
-  <div class="mb-3">
-    <button class="btn btn-primary" (click)="onAddLocation()">Ajouter une location</button>
-    <button class="btn btn-secondary" (click)="exportLocations()">Exporter CSV</button>
+  <!-- Search Bar -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <input type="text" placeholder="Rechercher une location par date de location" [(ngModel)]="searchTerm" (input)="onSearch()" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
   </div>
 
-  <!-- Tableau des véhicules -->
-  <div class="table-responsive">
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Date de Location</th>
-          <th>Date de Retour</th>
-          <th>Prix</th>
-          <th>Vehicule</th>
-          <th>Client</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let location of filteredLocations">
-          <td>{{ location.id }}</td>
-          <td>{{ location.dateLoc }}</td>
-          <td>{{ location.dateRetour }}</td>
-          <td>{{ location.prix }}</td>
-          <td>{{ location.vehicule.immat }}</td>
-          <td>{{ location.client.email }}</td>
-          <td>
-            <button class="btn btn-warning btn-sm" (click)="onEditLocation(location.id)">
-              Modifier
-            </button>
-            <button class="btn btn-danger btn-sm" (click)="deleteLocation(location.id)">
-              Supprimer
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+  <!-- Action Buttons -->
+  <div class="flex gap-4">
+    <button (click)="onAddLocation()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+      <i class="bi bi-plus-circle"></i>
+      Ajouter
+    </button>
+    <button (click)="exportLocations()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+      <i class="bi bi-download"></i>
+      Exporter CSV
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="bg-white rounded-lg shadow-md overflow-hidden border border-slate-200">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-gradient-to-r from-slate-100 to-slate-50 border-b border-slate-200">
+          <tr>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">#</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Date de Location</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Date de Retour</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Prix</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Vehicule</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Client</th>
+            <th class="px-6 py-4 text-center text-sm font-semibold text-slate-900">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr *ngFor="let location of filteredLocations" class="hover:bg-slate-50 transition-colors duration-200">
+            <td class="px-6 py-4 text-sm text-slate-600">{{ location.id }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ location.dateLoc }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ location.dateRetour }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ location.prix }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ location.vehicule.immat }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ location.client.email }}</td>
+            <td class="px-6 py-4 text-center">
+              <div class="flex gap-2 justify-center">
+                <button (click)="onEditLocation(location.id)" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm inline-flex items-center gap-1">
+                  <i class="bi bi-pencil"></i>
+                  Modifier
+                </button>
+                <button (click)="deleteLocation(location.id)" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm inline-flex items-center gap-1">
+                  <i class="bi bi-trash"></i>
+                  Supprimer
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="filteredLocations.length === 0" class="bg-slate-50 rounded-lg p-12 text-center border-2 border-dashed border-slate-300">
+    <i class="bi bi-inbox text-4xl text-slate-400 mb-4 block"></i>
+    <p class="text-slate-600 text-lg">Aucune location trouvée</p>
   </div>
 </div>

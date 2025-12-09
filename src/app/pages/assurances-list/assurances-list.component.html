@@ -1,48 +1,63 @@
-<!-- src/app/components/assurance-list/assurance-list.component.html -->
-<div class="container">
-  <h1>Assurance List</h1>
-
-  <div class="mb-3">
-    <input
-      type="text"
-      class="form-control"
-      placeholder="Rechercher une assurance par type "
-      [(ngModel)]="searchTerm"
-      (input)="onSearch()"
-    />
+<div class="space-y-6">
+  <!-- Page Header -->
+  <div class="bg-white rounded-xl shadow-md p-8 border-l-4 border-blue-500">
+    <h1 class="text-4xl font-bold text-slate-900 mb-2">Liste des Assurances</h1>
+    <p class="text-slate-600">Gérez toutes vos assurances</p>
   </div>
 
-  <button (click)="onAddAssurance()" class="btn btn-primary">Add Assurance</button>
-
-  <div *ngIf="!filteredAssurances.length" class="no-data">
-    No assurances found.
+  <!-- Search Bar -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <input type="text" placeholder="Rechercher une assurance par type" [(ngModel)]="searchTerm" (input)="onSearch()" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" />
   </div>
 
-  <table *ngIf="filteredAssurances.length > 0" class="table table-striped">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>details</th>
-        <th>type</th>
-        <th>cout</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let assurance of filteredAssurances">
-        <td>{{ assurance.id }}</td>
-        <td>{{ assurance.details }}</td>
-        <td>{{ assurance.type }}</td>
-        <td>{{ assurance.cout }}</td>
-        <td>
-          <button class="btn btn-warning btn-sm" (click)="onEditAssurance(assurance.id)">
-            Edit
-          </button>
-          <button class="btn btn-danger btn-sm" (click)="deleteAssurance(assurance.id)">
-            Delete
-          </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- Action Buttons -->
+  <div class="flex gap-4">
+    <button (click)="onAddAssurance()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+      <i class="bi bi-plus-circle"></i>
+      Ajouter
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="filteredAssurances.length > 0" class="bg-white rounded-lg shadow-md overflow-hidden border border-slate-200">
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-gradient-to-r from-slate-100 to-slate-50 border-b border-slate-200">
+          <tr>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">ID</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Détails</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Type</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Coût</th>
+            <th class="px-6 py-4 text-center text-sm font-semibold text-slate-900">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr *ngFor="let assurance of filteredAssurances" class="hover:bg-slate-50 transition-colors duration-200">
+            <td class="px-6 py-4 text-sm text-slate-600">{{ assurance.id }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ assurance.details }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ assurance.type }}</td>
+            <td class="px-6 py-4 text-sm text-slate-600">{{ assurance.cout }}</td>
+            <td class="px-6 py-4 text-center">
+              <div class="flex gap-2 justify-center">
+                <button (click)="onEditAssurance(assurance.id)" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm inline-flex items-center gap-1">
+                  <i class="bi bi-pencil"></i>
+                  Modifier
+                </button>
+                <button (click)="deleteAssurance(assurance.id)" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 text-sm inline-flex items-center gap-1">
+                  <i class="bi bi-trash"></i>
+                  Supprimer
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="filteredAssurances.length === 0" class="bg-slate-50 rounded-lg p-12 text-center border-2 border-dashed border-slate-300">
+    <i class="bi bi-inbox text-4xl text-slate-400 mb-4 block"></i>
+    <p class="text-slate-600 text-lg">Aucune assurance trouvée</p>
+  </div>
 </div>

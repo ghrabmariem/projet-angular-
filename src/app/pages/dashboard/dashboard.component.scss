@@ -1,129 +1,19 @@
-/* Dashboard Container */
-.dashboard-container {
-  padding: 30px;
-  font-family: 'Verdana', sans-serif;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Soft shadow effect */
-  margin-left: 240px;
-  margin-top: 20px;
-  max-width: calc(100% - 240px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  background-color: #1a1a2e; /* Dark background to match the navbar */
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* More pronounced shadow for depth */
-  color: #ffffff; /* Light text for contrast */
-}
+/* Dashboard Component - All Tailwind classes in HTML */
 
-.overview {
-  margin-bottom: 40px;
-
-  h2 {
-    text-align: left;
-    color: #e3b04b; /* Metallic gold to match the navbar */
-    margin-bottom: 20px;
-    font-weight: bold;  
-    padding-bottom: 8px;
-    text-transform: uppercase; /* Emphasize the title */
+/* Optional: Add any component-specific animations if needed */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
-
-  .statistics {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-
-    .stat-card {
-      background-color: #ffffff; /* White background for cards */
-      border-radius: 12px;
-      padding: 25px;
-      text-align: center;
-      width: 30%;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* Light shadow for card */
-      transition: transform 0.3s ease;
-
-      &:hover {
-        transform: scale(1.03); /* Slight zoom effect on hover */
-      }
-
-      h3 {
-        font-size: 1.75rem;
-        color: #e3b04b; /* Pastel blue for headings */
-        margin-bottom: 10px;
-      }
-
-      p {
-        font-size: 1.25rem;
-        color: #555; /* Soft gray text for stats */
-      }
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.most-rented {
-  h2 {
-    text-align: left;
-    color: #e3b04b; /* Metallic gold to match the navbar */
-    margin-bottom: 20px;
-    font-weight: bold;
-    border-bottom: 2px solid #e3b04b; /* Gold underline for premium look */
-    padding-bottom: 8px;
-    text-transform: uppercase; /* Emphasize the title */
-  }
-
-  .vehicle-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
-
-    .vehicle-card {
-      background-color: #ffffff; /* White background for the card */
-      border-radius: 12px;
-      padding: 20px;
-      width: 30%;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* Light shadow */
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-      &:hover {
-        transform: scale(1.03);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* Enhanced shadow effect */
-      }
-
-      h3 {
-        font-size: 1.25rem;
-        color: #e3b04b; /* Pastel blue for vehicle names */
-        margin-bottom: 15px;
-      }
-
-      p {
-        font-size: 1rem;
-        color: #666; /* Lighter gray for descriptions */
-      }
-
-      strong {
-        color: #007bff; /* Brighter blue for important details */
-      }
-    }
-  }
+/* Utility for fade-in animation */
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
 }
 
-/* Optional: Add responsiveness */
-@media (max-width: 768px) {
-  .dashboard-container {
-    padding: 20px;
-  }
-
-  .statistics {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .vehicle-list {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .stat-card, .vehicle-card {
-    width: 100%;
-  }
-}
